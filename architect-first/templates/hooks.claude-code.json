@@ -1,0 +1,42 @@
+{
+  "_comment": "architect-first hooks — CLAUDE CODE ONLY, OPTIONAL, opt-in only. MERGE these into .claude/settings.json (shared with the team) or .claude/settings.local.json (personal). Never overwrite an existing settings file. If a hooks key already exists, append to its arrays rather than replacing them.",
+
+  "_platform": "This is Claude Code's hook schema and works nowhere else. Codex, GitHub Copilot, and Replit have no hook equivalent — the write-triggers table in AGENTS.md is the mechanism there. Cursor has hooks with a different schema; do not translate this file into it by guessing.",
+
+  "_what_these_do": {
+    "Stop": "When a session ends, reminds you to update the living context files. Fires once per session end.",
+    "PostToolUse": "After an edit to a module source file, reminds you that boundary changes need an ADR. Matcher is deliberately narrow — widen it and it becomes noise."
+  },
+
+  "_before_installing": [
+    "settings.json is committed and affects every teammate. settings.local.json is personal. Choose deliberately.",
+    "Hooks that fire too often get disabled and take the habit with them. Start with Stop only; add PostToolUse if the reminder proves useful.",
+    "Adjust the PostToolUse matcher to this project's actual source paths before enabling it."
+  ],
+
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'context check: did progress.md and session-primer.md get updated? New structural choice -> decisions.md. Shortcut accepted -> risks.md.'"
+          }
+        ]
+      }
+    ],
+
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'If this changed a module boundary, a dependency direction, or a data owner: it needs an entry in context/decisions.md before it is done.'"
+          }
+        ]
+      }
+    ]
+  }
+}
