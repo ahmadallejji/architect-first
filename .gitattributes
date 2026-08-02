@@ -1,0 +1,9 @@
+# Keep the POSIX installer LF-terminated everywhere. CRLF makes it unrunnable
+# on Linux and macOS ("bad interpreter: /usr/bin/env sh^M").
+install.sh text eol=lf
+
+# Markdown is checked out with native line endings.
+*.md text
+*.mdc text
+*.json text
+*.ps1 text eol=crlf
